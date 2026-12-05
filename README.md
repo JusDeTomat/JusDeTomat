@@ -9,11 +9,7 @@
 <br>
 
 <p align="center">
-  <a href="https://github.com/JusDeTomat/Sourcia">
-    <img src="https://raw.githubusercontent.com/JusDeTomat/Sourcia/HEAD/docs/screenshots/en-answer-preview.jpg" width="100%" alt="Sourcia">
-  </a>
-  <br>
-  <b><a href="https://github.com/JusDeTomat/Sourcia">Sourcia</a></b>: ask your company's documents, get answers with sources. 100% local.
+  <a href="https://github.com/JusDeTomat/Sourcia"><img src="assets/sourcia.svg" width="100%" alt="Sourcia: ask your company's documents, answers always cite their sources"></a>
 </p>
 
 <br>

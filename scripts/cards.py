@@ -123,9 +123,52 @@ def banner():
             f'<text x="48" y="178" font-family="{MONO}" font-size="16" fill="{MUTED}">C · Python · LLMs</text>'
             f'<rect class="blink" x="218" y="164" width="9" height="18" fill="{ACCENT}"/></svg>')
 
+def chips_row(chips, x, y):
+    out = ""
+    for c in chips:
+        w = len(c) * 7.4 + 20
+        out += (f'<rect x="{x}" y="{y}" width="{w:.0f}" height="24" rx="12" fill="{CHIP_BG}"/>'
+                f'<text x="{x + w / 2:.0f}" y="{y + 16}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{CHIP_TX}">{esc(c)}</text>')
+        x += w + 8
+    return out
+
+def featured():
+    """Wide card for Sourcia: a question, an answer citing [1], and the cited passage lighting up."""
+    W, H = 900, 270
+    L, G = "#57534e", "#3a3532"
+    pulse = '<animate attributeName="opacity" values="{a};1;1;{a}" keyTimes="0;.3;.7;1" dur="3.2s" repeatCount="indefinite"/>'
+    art = (
+        # chat panel
+        f'<rect x="470" y="34" width="190" height="202" rx="10" fill="#231f1d" stroke="{G}"/>'
+        f'<rect x="530" y="52" width="114" height="22" rx="11" fill="{G}"/>'
+        f'<path d="M544 63h86" stroke="{L}" stroke-width="4" stroke-linecap="round"/>'
+        f'<path d="M486 98h150M486 114h130M486 130h96" stroke="{L}" stroke-width="4" stroke-linecap="round"/>'
+        f'<rect x="588" y="122" width="26" height="16" rx="8" fill="{ACCENT}" opacity=".35">{pulse.format(a=".35")}</rect>'
+        f'<text x="601" y="134" text-anchor="middle" font-family="{MONO}" font-size="10" font-weight="700" fill="{TITLE}">1</text>'
+        f'<path d="M486 158h140M486 174h112" stroke="{L}" stroke-width="4" stroke-linecap="round"/>'
+        f'<rect x="486" y="204" width="158" height="18" rx="9" fill="{G}"/>'
+        # link
+        f'<path d="M614 130 C 660 130, 660 132, 690 132" fill="none" stroke="{ACCENT}" stroke-width="1.5" stroke-dasharray="3 4" opacity=".35">{pulse.format(a=".35")}</path>'
+        # document panel
+        f'<rect x="690" y="34" width="180" height="202" rx="10" fill="#231f1d" stroke="{G}"/>'
+        f'<path d="M706 54h60" stroke="{TITLE}" stroke-width="5" stroke-linecap="round" opacity=".7"/>'
+        f'<path d="M706 80h148M706 96h140M706 156h148M706 172h120M706 198h144M706 214h90" stroke="{L}" stroke-width="4" stroke-linecap="round"/>'
+        f'<rect x="700" y="112" width="160" height="34" rx="4" fill="{ACCENT}" opacity=".12">{pulse.format(a=".12").replace(";1;1;", ";.35;.35;")}</rect>'
+        f'<path d="M706 121h146M706 137h110" stroke="{ACCENT}" stroke-width="4" stroke-linecap="round" opacity=".5">{pulse.format(a=".5")}</path>'
+    )
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{STYLE}'
+            f'<title>Sourcia</title>'
+            f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="{BG}" stroke="{BORDER}"/>'
+            f'<text x="44" y="64" font-family="{MONO}" font-size="13" letter-spacing="3" fill="{ACCENT}">FEATURED PROJECT</text>'
+            f'<text x="42" y="118" font-family="{SANS}" font-size="44" font-weight="700" fill="{TITLE}">Sourcia</text>'
+            f'<text x="44" y="152" font-family="{SANS}" font-size="16" fill="{MUTED}">Ask your company\'s documents.</text>'
+            f'<text x="44" y="174" font-family="{SANS}" font-size="16" fill="{MUTED}">Answers always cite their sources. 100% local.</text>'
+            f'{chips_row(["Python", "JavaScript", "RAG", "Ollama"], 44, 202)}{art}</svg>')
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     (OUT / "banner.svg").write_text(banner())
+    (OUT / "sourcia.svg").write_text(featured())
     for slug, title, line, chips, glyph in PROJECTS:
         (OUT / f"{slug}.svg").write_text(card(title, line, chips, glyph))
     print("written:", sorted(p.name for p in OUT.glob("*.svg")))
