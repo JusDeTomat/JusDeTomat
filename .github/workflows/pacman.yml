@@ -1,6 +1,6 @@
-# Génère l'animation du serpent qui mange le graphe de contributions.
-# Tourne chaque jour, et à chaque push sur main. Le résultat est publié sur la branche "output".
-name: Snake
+# Generates the Pac-Man animation that eats the contribution graph.
+# Runs daily and on every push to main. Output is published to the "output" branch.
+name: Pac-Man contribution graph
 
 on:
   schedule:
@@ -15,14 +15,12 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - uses: Platane/snk@v3
+      - uses: abozanona/pacman-contribution-graph@v5.0.0
         with:
           github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+          games: pacman
 
       - uses: crazy-max/ghaction-github-pages@v5
         with:

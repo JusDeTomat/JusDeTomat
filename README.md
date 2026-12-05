@@ -1,51 +1,109 @@
-<h1 align="center">Hey, I'm Mathis 👋</h1>
+<h1 align="center">Mathis Bichet</h1>
 
 <p align="center">
-  <a href="https://github.com/JusDeTomat">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&pause=1200&color=D93A3F&center=true&vCenter=true&width=600&lines=Student+dev+%40+42+Lyon;C+%E2%80%A2+Python+%E2%80%A2+a+bit+of+AI;Breaking+things+to+see+how+they+work" alt="Student dev @ 42 Lyon · C, Python and a bit of AI">
-  </a>
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&pause=1400&color=D93A3F&center=true&vCenter=true&width=560&lines=Student+developer+%40+42+Lyon;Building+with+C%2C+Python+and+LLMs" alt="Student developer @ 42 Lyon">
+</p>
+
+<p align="center">
+  Student developer at 42 Lyon. I learn by building, so here is what I've built.
+</p>
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=c,python,js,html,css,git,linux&theme=light" alt="C, Python, JavaScript, HTML, CSS, Git, Linux">
 </p>
 
 ---
 
-### 🙋 About me
+## Featured project
 
-- 🎓 Student at **42 Lyon**: no teachers, no lectures, just projects and a lot of googling
-- 🤝 Big fan of **peer learning**: reading other people's code, explaining mine, fixing ours
-- 🔍 I like knowing what happens under the hood: memory, threads, pathfinding, and lately how LLMs find (and cite) their sources
-- 📍 Based in Lyon, France 🇫🇷
-- 🍅 *JusDeTomat* = tomato juice, in French
+### [Sourcia](https://github.com/JusDeTomat/Sourcia)
 
-### 🧰 What I play with
+<a href="https://github.com/JusDeTomat/Sourcia">
+  <img src="https://raw.githubusercontent.com/JusDeTomat/Sourcia/HEAD/docs/screenshots/en-answer-preview.jpg" width="100%" alt="Sourcia: an answer with its source highlighted in the document preview">
+</a>
 
-<p>
-  <img src="https://skillicons.dev/icons?i=c,python,html,css,git,linux&theme=light" alt="C, Python, HTML, CSS, Git, Linux">
-</p>
+A desktop app that answers employees' questions from a company's internal documents, and always cites its sources. One click on a citation opens the passage, highlighted in the original document. When the answer isn't in the documents, it says so instead of making something up.
 
-### 🚀 Stuff I've built
+- Everything stays on the computer: documents, index and history
+- Synced folders, full-text search, conversation history, PDF / Markdown export
+- Works with a European AI provider (Mistral, Scaleway) or a fully local model (Ollama)
+- Interface and answers in English and French
 
-| | Project | What it does |
-|:-:| --- | --- |
-| 📚 | [**Sourcia**](https://github.com/JusDeTomat/Sourcia) | Desktop app that answers questions from a company's documents and always shows its sources. Runs 100% locally. |
-| 🤖 | [**RAG against the machine**](https://github.com/JusDeTomat/RAG-against_the_machine) | Ask questions about the vLLM codebase: BM25 search + a tiny Qwen3 running on CPU. |
-| ☎️ | [**Call Me Maybe**](https://github.com/JusDeTomat/Call-Me-Maybe) | Forcing a small LLM to only output valid function calls, one token at a time. |
-| 🌀 | [**A-Maze-ing**](https://github.com/JusDeTomat/A-maze-ing) | Maze generator and solver (with a hidden 42 in the middle). |
-| 🧵 | [**Codexion**](https://github.com/JusDeTomat/Codexion) | Threads fighting over shared USB dongles. Concurrency in C, with a scheduler. |
+`Python` `JavaScript` `RAG` `Mistral` `Ollama`
 
-<sub>Also: [Fly-in](https://github.com/JusDeTomat/Fly-in) 🚁 · [Pac-Man](https://github.com/JusDeTomat/Pac-man) 👻 · [push_swap](https://github.com/JusDeTomat/push-swap) · [NetPractice](https://github.com/JusDeTomat/NetPractice) · [libft](https://github.com/JusDeTomat/libft) · [ft_printf](https://github.com/JusDeTomat/printf) · [get_next_line](https://github.com/JusDeTomat/get_next_line)</sub>
+---
 
-### 🐍 My contributions, eaten by a snake
+## AI & language models
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/JusDeTomat/RAG-against_the_machine">RAG against the machine</a></h3>
+      <p>A retrieval-augmented generation system that answers questions about the vLLM codebase. Chunks are indexed with BM25, the best ones are put in the prompt, and Qwen3-0.6B writes a grounded answer, locally on CPU. Retrieval quality is measured with recall@k.</p>
+      <code>Python</code> <code>BM25</code> <code>Qwen3</code>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/JusDeTomat/Call-Me-Maybe">Call Me Maybe</a></h3>
+      <p>Turns natural-language prompts into structured function calls with a small LLM. Generation is constrained token by token, so the model can only produce valid JSON for the expected schema.</p>
+      <code>Python</code> <code>Transformers</code> <code>PyTorch</code>
+    </td>
+  </tr>
+</table>
+
+## Algorithms & systems
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/JusDeTomat/A-maze-ing"><img src="https://raw.githubusercontent.com/JusDeTomat/A-maze-ing/HEAD/result.png" width="100%" alt="A generated maze with the 42 pattern and its solution path"></a>
+      <h3><a href="https://github.com/JusDeTomat/A-maze-ing">A-Maze-ing</a></h3>
+      <p>Maze generator configured from a text file: perfect or random mazes, hexadecimal export and an interactive viewer that shows the solution path.</p>
+      <code>Python</code> <code>Graphs</code>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/JusDeTomat/Fly-in">Fly-in</a></h3>
+      <p>Routes a fleet of drones through a constrained network with a modified Dijkstra: zone-based costs, sequential routing to avoid collisions, and a 3D visualization.</p>
+      <code>Python</code> <code>Dijkstra</code> <code>Raylib</code>
+      <h3><a href="https://github.com/JusDeTomat/Codexion">Codexion</a></h3>
+      <p>Concurrency simulation in C: every coder is a thread competing for shared resources, with a scheduler and starvation detection.</p>
+      <code>C</code> <code>pthreads</code> <code>mutex</code>
+      <h3><a href="https://github.com/JusDeTomat/push-swap">push_swap</a></h3>
+      <p>Sorts a stack with a limited instruction set in as few moves as possible, picking between three algorithms based on how disordered the input is.</p>
+      <code>C</code> <code>Sorting</code>
+    </td>
+  </tr>
+</table>
+
+## Games & networking
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/JusDeTomat/Pac-man">Pac-Man</a></h3>
+      <p>A playable Pac-Man on generated mazes, with four ghosts, power pellets, levels and a scoreboard.</p>
+      <code>Python</code> <code>Pygame CE</code>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/JusDeTomat/NetPractice">NetPractice</a></h3>
+      <p>Ten levels of network configuration: IP addressing, subnet masks, gateways and routing.</p>
+      <code>Networking</code> <code>TCP/IP</code>
+    </td>
+  </tr>
+</table>
+
+<sub>C fundamentals: <a href="https://github.com/JusDeTomat/libft">libft</a> · <a href="https://github.com/JusDeTomat/printf">ft_printf</a> · <a href="https://github.com/JusDeTomat/get_next_line">get_next_line</a></sub>
+
+---
+
+## Contributions
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JusDeTomat/JusDeTomat/output/github-snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/JusDeTomat/JusDeTomat/output/github-snake.svg" alt="Snake eating my contribution graph">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JusDeTomat/JusDeTomat/output/pacman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JusDeTomat/JusDeTomat/output/pacman-contribution-graph.svg">
+  <img alt="Pac-Man eating my contribution graph" src="https://raw.githubusercontent.com/JusDeTomat/JusDeTomat/output/pacman-contribution-graph.svg">
 </picture>
 
-### 💬 Say hi
+## Contact
 
-Got a project, a question, or just want to talk code? My inbox is open 👇
-
-[![Email](https://img.shields.io/badge/mat.bichet73@gmail.com-D93A3F?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mat.bichet73@gmail.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-1c1917?style=for-the-badge&logo=astro&logoColor=white)](https://github.com/JusDeTomat/Portfolio)
-
-<p align="right"><sub>Thanks for stopping by ✌️</sub></p>
+[![Email](https://img.shields.io/badge/Email-mat.bichet73%40gmail.com-D93A3F?style=flat-square)](mailto:mat.bichet73@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-source-1c1917?style=flat-square)](https://github.com/JusDeTomat/Portfolio)
