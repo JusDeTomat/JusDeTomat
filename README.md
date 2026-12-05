@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="JusDeTomat, student developer at 42 Lyon">
+  <img src="assets/header.svg" width="100%" alt="JusDeTomat, student developer at 42 Lyon">
 </p>
 
 <p align="center">

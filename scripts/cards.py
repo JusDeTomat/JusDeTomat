@@ -215,7 +215,7 @@ def featured():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    (OUT / "banner.svg").write_text(banner())
+    (OUT / "header.svg").write_text(banner())
     (OUT / "stack.svg").write_text(stack())
     (OUT / "sourcia.svg").write_text(featured())
     for slug, title, line, chips, glyph in PROJECTS:
