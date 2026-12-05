@@ -113,12 +113,11 @@ def banner():
     W, H, T = 900, 230, 10
     tx, ty = 540, 34          # terminal position
     lines = [  # (text, color, appears at (s), typed?)
-        ("~ $ whoami", TITLE, 0.4, True),
-        ("mathis bichet · 42 lyon", MUTED, 1.4, False),
-        ("~ $ ls projects/", TITLE, 2.0, True),
-        ("sourcia  rag  call-me-maybe", MUTED, 3.1, False),
-        ("fly-in  codexion  pac-man", MUTED, 3.2, False),
-        ("~ $", TITLE, 3.8, False),
+        ("~ $ ls projects/", TITLE, 0.4, True),
+        ("sourcia  rag  call-me-maybe", MUTED, 1.5, False),
+        ("a-maze-ing  fly-in  codexion", MUTED, 1.6, False),
+        ("push_swap  pac-man", MUTED, 1.7, False),
+        ("~ $", TITLE, 2.3, False),
     ]
     k = lambda t: f"{t / T:.4f}"
     body, defs = "", ""
@@ -135,10 +134,10 @@ def banner():
             body += (f'<text x="{tx + 20}" y="{y}" font-family="{MONO}" font-size="14" xml:space="preserve" fill="{color}" opacity="0">{txt}'
                      f'<animate attributeName="opacity" dur="{T}s" repeatCount="indefinite" calcMode="discrete" '
                      f'values="0;1;0" keyTimes="0;{k(t)};.94"/></text>')
-    cy = ty + 62 + 5 * 22
+    cy = ty + 62 + 4 * 22
     body += (f'<rect x="{tx + 58}" y="{cy - 13}" width="8" height="16" fill="{ACCENT}" opacity="0">'
              f'<animate attributeName="opacity" dur="{T}s" repeatCount="indefinite" calcMode="discrete" '
-             f'values="0;1;0;1;0;1;0;1;0;1;0" keyTimes="0;{k(3.8)};{k(4.4)};{k(5)};{k(5.6)};{k(6.2)};{k(6.8)};{k(7.4)};{k(8)};{k(8.6)};.94"/></rect>')
+             f'values="0;1;0;1;0;1;0;1;0;1;0" keyTimes="0;{k(2.3)};{k(2.9)};{k(3.5)};{k(4.1)};{k(4.7)};{k(5.3)};{k(5.9)};{k(6.5)};{k(7.1)};.94"/></rect>')
     term = (f'<rect x="{tx}" y="{ty}" width="330" height="{H - 2 * ty}" rx="10" fill="#141210" stroke="{BORDER}"/>'
             f'<path d="M{tx} {ty + 30}h330" stroke="{BORDER}"/>'
             + "".join(f'<circle cx="{tx + 18 + j * 16}" cy="{ty + 15}" r="5" fill="{c}"/>'
