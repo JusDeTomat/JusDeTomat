@@ -34,6 +34,5 @@
 </picture>
 
 <p align="center">
-  <a href="mailto:mat.bichet73@gmail.com"><img src="https://img.shields.io/badge/Email-1c1917?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
   <a href="https://github.com/JusDeTomat/Portfolio"><img src="https://img.shields.io/badge/Portfolio-e5484d?style=for-the-badge&logo=astro&logoColor=white" alt="Portfolio"></a>
 </p>
