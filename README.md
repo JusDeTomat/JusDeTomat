@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Mathis Bichet, student developer at 42 Lyon">
+  <img src="assets/banner.svg" width="100%" alt="JusDeTomat, student developer at 42 Lyon">
 </p>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=c,python,js,html,css,git,linux&theme=dark" alt="C, Python, JavaScript, HTML, CSS, Git, Linux">
+  <img src="assets/stack.svg" width="100%" alt="C, Python, JavaScript, HTML, CSS, Git, Linux">
 </p>
 
 <br>

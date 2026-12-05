@@ -2,7 +2,11 @@
 
 Edit PROJECTS below, then run:  python3 scripts/cards.py
 """
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from icons import ICONS  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
 BG, BORDER, TITLE, MUTED, ACCENT, CHIP_BG, CHIP_TX = (
@@ -105,23 +109,68 @@ def card(title, line, chips, glyph):
             f'{out}<g transform="translate({W - 88} 22)">{glyph()}</g></svg>')
 
 def banner():
-    W, H = 900, 220
-    cells = ""
-    import random
-    random.seed(42)
-    for i in range(14):
-        for j in range(6):
-            if random.random() < .45:
-                d = random.random() * 4
-                cells += (f'<rect x="{620 + i * 18}" y="{40 + j * 24}" width="12" height="12" rx="2" fill="{ACCENT}" opacity=".15">'
-                          f'<animate attributeName="opacity" values=".12;.75;.12" dur="4s" begin="{d:.2f}s" repeatCount="indefinite"/></rect>')
+    """Header: username on the left, a small terminal typing commands on the right (10 s loop)."""
+    W, H, T = 900, 230, 10
+    tx, ty = 540, 34          # terminal position
+    lines = [  # (text, color, appears at (s), typed?)
+        ("~ $ whoami", TITLE, 0.4, True),
+        ("mathis bichet · 42 lyon", MUTED, 1.4, False),
+        ("~ $ ls projects/", TITLE, 2.0, True),
+        ("sourcia  rag  call-me-maybe", MUTED, 3.1, False),
+        ("fly-in  codexion  pac-man", MUTED, 3.2, False),
+        ("~ $", TITLE, 3.8, False),
+    ]
+    k = lambda t: f"{t / T:.4f}"
+    body, defs = "", ""
+    for i, (text, color, t, typed) in enumerate(lines):
+        y = ty + 62 + i * 22
+        txt = esc(text).replace("~ $", f'<tspan fill="{ACCENT}">~ $</tspan>')
+        if typed:  # reveal letter by letter with a growing clip
+            w = len(text) * 8.5 + 4
+            defs += (f'<clipPath id="c{i}"><rect x="{tx + 20}" y="{y - 14}" height="20" width="0">'
+                     f'<animate attributeName="width" dur="{T}s" repeatCount="indefinite" '
+                     f'values="0;0;{w:.0f};{w:.0f};0" keyTimes="0;{k(t)};{k(t + .7)};.94;1"/></rect></clipPath>')
+            body += f'<text x="{tx + 20}" y="{y}" clip-path="url(#c{i})" font-family="{MONO}" font-size="14" xml:space="preserve" fill="{color}">{txt}</text>'
+        else:
+            body += (f'<text x="{tx + 20}" y="{y}" font-family="{MONO}" font-size="14" xml:space="preserve" fill="{color}" opacity="0">{txt}'
+                     f'<animate attributeName="opacity" dur="{T}s" repeatCount="indefinite" calcMode="discrete" '
+                     f'values="0;1;0" keyTimes="0;{k(t)};.94"/></text>')
+    cy = ty + 62 + 5 * 22
+    body += (f'<rect x="{tx + 58}" y="{cy - 13}" width="8" height="16" fill="{ACCENT}" opacity="0">'
+             f'<animate attributeName="opacity" dur="{T}s" repeatCount="indefinite" calcMode="discrete" '
+             f'values="0;1;0;1;0;1;0;1;0;1;0" keyTimes="0;{k(3.8)};{k(4.4)};{k(5)};{k(5.6)};{k(6.2)};{k(6.8)};{k(7.4)};{k(8)};{k(8.6)};.94"/></rect>')
+    term = (f'<rect x="{tx}" y="{ty}" width="330" height="{H - 2 * ty}" rx="10" fill="#141210" stroke="{BORDER}"/>'
+            f'<path d="M{tx} {ty + 30}h330" stroke="{BORDER}"/>'
+            + "".join(f'<circle cx="{tx + 18 + j * 16}" cy="{ty + 15}" r="5" fill="{c}"/>'
+                      for j, c in enumerate(("#57534e", "#57534e", ACCENT)))
+            + f'<text x="{tx + 165}" y="{ty + 20}" text-anchor="middle" font-family="{MONO}" font-size="11" fill="#78716c">zsh</text>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{STYLE}'
-            f'<title>Mathis Bichet</title>'
-            f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="{BG}" stroke="{BORDER}"/>{cells}'
-            f'<text x="48" y="78" font-family="{MONO}" font-size="15" letter-spacing="3" fill="{ACCENT}">STUDENT DEVELOPER · 42 LYON</text>'
-            f'<text x="46" y="140" font-family="{SANS}" font-size="56" font-weight="700" fill="{TITLE}">Mathis Bichet</text>'
-            f'<text x="48" y="178" font-family="{MONO}" font-size="16" fill="{MUTED}">C · Python · LLMs</text>'
-            f'<rect class="blink" x="218" y="164" width="9" height="18" fill="{ACCENT}"/></svg>')
+            f'<title>JusDeTomat</title><defs>{defs}</defs>'
+            f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="{BG}" stroke="{BORDER}"/>'
+            f'<text x="48" y="84" font-family="{MONO}" font-size="14" letter-spacing="3" fill="{ACCENT}">STUDENT DEVELOPER · 42 LYON</text>'
+            f'<text x="45" y="144" font-family="{SANS}" font-size="54" font-weight="700" fill="{TITLE}">JusDeTomat</text>'
+            f'<text x="48" y="182" font-family="{MONO}" font-size="16" fill="{MUTED}">C · Python · LLMs</text>'
+            f'{term}{body}</svg>')
+
+def stack():
+    """Row of language logos, each one lighting up in turn."""
+    names = list(ICONS)
+    W, H, T = 900, 120, len(names) * 1.2
+    gap = (W - 80) / len(names)
+    out = ""
+    for i, name in enumerate(names):
+        cx = 40 + gap * (i + .5)
+        a, b = i / len(names), (i + 1) / len(names)
+        anim = (f'<animate attributeName="fill" dur="{T:.1f}s" repeatCount="indefinite" calcMode="discrete" '
+                f'values="{MUTED};{TITLE};{MUTED}" keyTimes="0;{a:.4f};{b:.4f}"/>')
+        out += (f'<g transform="translate({cx - 16:.1f} 26) scale(1.3333)"><path d="{ICONS[name]}" fill="{MUTED}">{anim}</path></g>'
+                f'<text x="{cx:.1f}" y="92" text-anchor="middle" font-family="{MONO}" font-size="12" fill="#78716c">{esc(name)}</text>'
+                f'<rect x="{cx - 10:.1f}" y="102" width="20" height="3" rx="1.5" fill="{ACCENT}" opacity="0">'
+                f'<animate attributeName="opacity" dur="{T:.1f}s" repeatCount="indefinite" calcMode="discrete" '
+                f'values="0;1;0" keyTimes="0;{a:.4f};{b:.4f}"/></rect>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+            f'<title>C, Python, JavaScript, HTML, CSS, Git, Linux</title>'
+            f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="{BG}" stroke="{BORDER}"/>{out}</svg>')
 
 def chips_row(chips, x, y):
     out = ""
@@ -168,6 +217,7 @@ def featured():
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     (OUT / "banner.svg").write_text(banner())
+    (OUT / "stack.svg").write_text(stack())
     (OUT / "sourcia.svg").write_text(featured())
     for slug, title, line, chips, glyph in PROJECTS:
         (OUT / f"{slug}.svg").write_text(card(title, line, chips, glyph))
