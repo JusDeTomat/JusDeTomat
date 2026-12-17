@@ -27,12 +27,6 @@
 
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JusDeTomat/JusDeTomat/output/pacman-contribution-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JusDeTomat/JusDeTomat/output/pacman-contribution-graph.svg">
-  <img alt="Pac-Man eating my contribution graph" src="https://raw.githubusercontent.com/JusDeTomat/JusDeTomat/output/pacman-contribution-graph.svg">
-</picture>
-
 <p align="center">
   <a href="https://github.com/JusDeTomat/Portfolio"><img src="https://img.shields.io/badge/Portfolio-e5484d?style=for-the-badge&logo=astro&logoColor=white" alt="Portfolio"></a>
 </p>
