@@ -26,5 +26,5 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JusDeTomat/Portfolio"><img src="assets/cards/portfolio.svg" height="60" alt="See my portfolio"></a>
+  <a href="https://jusdetomat.github.io/Portfolio/"><img src="assets/cards/portfolio.svg" height="60" alt="See my portfolio"></a>
 </p>
